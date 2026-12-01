@@ -1,6 +1,5 @@
 """Streamlit entry point for the INR–USD parity dashboard."""
 from html import escape
-from urllib.error import URLError
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -35,6 +34,14 @@ st.markdown("""
 @st.cache_data(ttl=3600, show_spinner=False)
 def live_data():
     return download()[1]
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def dashboard_data():
+    try:
+        return live_data(), "Live FRED data"
+    except (OSError, ValueError):
+        return snapshot(), "Bundled FRED snapshot · 1 Dec 2026"
 
 
 @st.cache_data(show_spinner=False)
@@ -102,12 +109,7 @@ def line_chart(title, y, frame, series, reference=None, threshold_band=False):
 
 
 with st.spinner("Checking the latest monthly FRED observations…"):
-    try:
-        data = live_data()
-        data_status = "Live FRED data"
-    except (OSError, URLError, ValueError):
-        data = snapshot()
-        data_status = "Bundled FRED snapshot · 1 Dec 2026"
+    data, data_status = dashboard_data()
 
 months = data.index
 valid_bases = data.index[data[LEVELS].gt(0).all(axis=1)].tolist()

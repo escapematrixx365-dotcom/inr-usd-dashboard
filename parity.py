@@ -46,7 +46,7 @@ def parse_series(payload, series_id):
 def download():
     def fetch(series_id):
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={START:%Y-%m-%d}"
-        with urlopen(url, timeout=12) as response:
+        with urlopen(url, timeout=6) as response:
             return response.read()
 
     with ThreadPoolExecutor(max_workers=len(SERIES)) as pool:

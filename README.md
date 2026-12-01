@@ -4,7 +4,7 @@ A university International Finance CIA project. The Streamlit dashboard examines
 
 ## Run locally
 
-Use Python 3.12. From the project root:
+Use Python 3.12 or 3.14. From the project root:
 
 ```sh
 python -m venv .venv
@@ -21,12 +21,12 @@ On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. Open the loca
 1. Commit the complete project to a GitHub repository and push the intended branch. Include `.streamlit/config.toml` and the bundled `data/` directory.
 2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and connect the GitHub account that can access that repository.
 3. Select **Create app**, then choose to deploy from GitHub. Enter the repository in `owner/repository` format, select the branch containing the project, and set **Main file path** to `app.py`.
-4. Under **Advanced settings**, select **Python 3.12**. Leave **Secrets** empty. Choose an available app URL and select **Deploy**.
+4. Under **Advanced settings**, select **Python 3.12 or 3.14**. Leave **Secrets** empty. Choose an available app URL and select **Deploy**.
 5. Open the resulting `.streamlit.app` URL. Check that the four tabs load, the data-source label identifies live FRED or the bundled snapshot, and both CSV buttons download the full dataset. If the app is for graders, verify the URL from a signed-out browser after setting app access as required.
 
 ## Data and replication
 
-The app automatically downloads five monthly, not seasonally adjusted series using FRED's public graph CSV endpoint and caches the compiled results for one hour. If a series fetch or validation fails, it uses the complete, explicitly labelled bundled snapshot. To refresh the committed source files from FRED, run `python parity.py`. The untouched CSV responses requested from January 2011 onward are under `data/raw/`. The compiled CSV is a full monthly calendar with one column per series and blanks for missing values. There is no interpolation or forward-filling.
+The app automatically downloads five monthly, not seasonally adjusted series using FRED's public graph CSV endpoint and caches the compiled results for one hour. If a series fetch or validation fails, it uses the complete, explicitly labelled bundled snapshot and retries after a five-minute cooldown. To refresh the committed source files from FRED, run `python parity.py`. The untouched CSV responses requested from January 2011 onward are under `data/raw/`. The compiled CSV is a full monthly calendar with one column per series and blanks for missing values. There is no interpolation or forward-filling.
 
 | FRED series | CSV column and units | Publisher | Full FRED observations verified | First included observation |
 | --- | --- | --- | --- | --- |
